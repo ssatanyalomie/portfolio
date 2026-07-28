@@ -1,0 +1,1035 @@
+<html lang="uk"><head>
+<title>AI-контент і Prompt Engineering — Тетяна Сатановська</title>
+<meta name="description" content="Кейс-стаді Reface та Lift: створення темплейтів для застосунку персоналізованого AI-фото — від ресерчу й архітектури промпту до релізу.">
+<meta property="og:title" content="AI-контент і Prompt Engineering — Тетяна Сатановська">
+<meta property="og:description" content="Кейс-стаді Reface та Lift: створення темплейтів для застосунку персоналізованого AI-фото — від ресерчу й архітектури промпту до релізу.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/img/self-portrait.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>x-dc{display:none!important}</style><style>
+.scp0:hover { background: rgb(255, 201, 63) !important; }
+.scp1:hover { background: rgb(255, 227, 238) !important; }
+.scp2:hover { background: rgb(240, 81, 143) !important; transform: translate(1px, 1px) !important; box-shadow: rgb(23, 21, 25) 2px 2px 0px !important; }
+.scp3:hover { color: rgb(240, 81, 143) !important; }
+.scp4:hover { color: rgb(255, 201, 63) !important; }
+</style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet"><style>
+  body{margin:0;background:#FBF4E4;color:#171519;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  *{box-sizing:border-box}
+  img{display:block;max-width:100%}
+  a{color:#2233E6}
+  a:hover{color:#F0518F}
+  [data-om-track]::-webkit-scrollbar{display:none}
+  @keyframes om-morph{0%,100%{border-radius:62% 38% 46% 54%/58% 44% 56% 42%}50%{border-radius:38% 62% 58% 42%/44% 58% 42% 56%}}
+  @keyframes om-floatA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(30px,-24px) rotate(8deg)}}
+  @keyframes om-floatB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-26px,20px) rotate(-9deg)}}
+  @keyframes om-spin{to{transform:rotate(360deg)}}
+  @keyframes om-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+  @keyframes om-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes om-check{to{background-position:112px 0}}
+  @keyframes om-stripe{to{background-position:176px 0}}
+  @keyframes om-rise{from{opacity:0;transform:translateY(26px) rotate(-2deg)}to{opacity:1;transform:none}}
+  @media (max-width:980px){.om-navlinks{display:none !important}.om-navburger{display:block !important}}
+  @media (max-width:820px){.om-two{grid-template-columns:1fr !important}.om-grid3{grid-template-columns:repeat(2,1fr) !important}.om-grid4{grid-template-columns:repeat(2,1fr) !important}}
+  @media (max-width:560px){.om-grid3,.om-grid4{grid-template-columns:1fr !important}}
+</style></head>
+<body>
+<div><div><div><div style="position: sticky; top: 0px; z-index: 200; background: rgba(251, 244, 228, 0.92); backdrop-filter: blur(10px); border-bottom: 2px solid rgb(23, 21, 25);">
+  <div style="max-width: 1240px; margin: 0px auto; padding: 0px 28px; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px;">
+    <a href="index.html" style="display: flex; flex-direction: column; gap: 2px; text-decoration: none;">
+      <span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: rgb(23, 21, 25);">Тетяна Сатановська</span>
+      <span style="font-family: Manrope, sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(138, 131, 144); font-weight: 600;">Senior AI Content Creator · Арт-директорка · Motion-дизайнерка</span>
+    </a>
+
+    <div class="om-navlinks" style="display: flex; align-items: center; gap: 4px;">
+      <a href="index.html" class="scp1" style="position: relative; font-family: Manrope, sans-serif; font-weight: 600; font-size: 13.5px; color: rgb(23, 21, 25); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;">CV</a>
+      <a href="ai-content.html" class="scp1" style="position: relative; font-family: Manrope, sans-serif; font-weight: 600; font-size: 13.5px; color: rgb(23, 21, 25); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;">AI-контент і промптинг<span style="position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); width: 20px; height: 4px; border-radius: 999px; background: rgb(240, 81, 143);"></span></a>
+      <a href="motion-design.html" class="scp1" style="position: relative; font-family: Manrope, sans-serif; font-weight: 600; font-size: 13.5px; color: rgb(23, 21, 25); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;">Motion-дизайн</a>
+      <a href="betterme.html" class="scp1" style="position: relative; font-family: Manrope, sans-serif; font-weight: 600; font-size: 13.5px; color: rgb(23, 21, 25); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;">BetterMe · Велнес</a>
+      <a href="personal-projects.html" class="scp1" style="position: relative; font-family: Manrope, sans-serif; font-weight: 600; font-size: 13.5px; color: rgb(23, 21, 25); padding: 10px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;">Особисті проєкти</a>
+      <a href="mailto:tiana.lomie@gmail.com" class="scp2" style="margin-left: 8px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 13.5px; color: rgb(255, 255, 255); background: rgb(34, 51, 230); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 3px 3px 0px; padding: 9px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap;">Зв'язатися</a>
+    </div>
+
+    <button data-om-burger="1" aria-label="Меню" class="om-navburger" style="display: none; background: rgb(255, 201, 63); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 3px 3px 0px; border-radius: 14px; width: 46px; height: 42px; font-size: 18px; cursor: pointer; line-height: 1;">☰</button>
+  </div>
+
+  <div data-om-mobilemenu="1" style="border-top: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); padding: 14px 28px 20px; display: none; flex-direction: column; gap: 6px;">
+      <a href="index.html" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; color: rgb(23, 21, 25); padding: 10px 0px; text-decoration: none;">CV</a>
+      <a href="ai-content.html" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; color: rgb(23, 21, 25); padding: 10px 0px; text-decoration: none;">AI-контент і промптинг</a>
+      <a href="motion-design.html" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; color: rgb(23, 21, 25); padding: 10px 0px; text-decoration: none;">Motion-дизайн</a>
+      <a href="betterme.html" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; color: rgb(23, 21, 25); padding: 10px 0px; text-decoration: none;">BetterMe · Велнес</a>
+      <a href="personal-projects.html" style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; color: rgb(23, 21, 25); padding: 10px 0px; text-decoration: none;">Особисті проєкти</a>
+      <a href="mailto:tiana.lomie@gmail.com" style="margin-top: 6px; align-self: flex-start; font-family: Manrope, sans-serif; font-weight: 700; font-size: 15px; color: rgb(255, 255, 255); background: rgb(34, 51, 230); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 3px 3px 0px; padding: 11px 20px; border-radius: 999px; text-decoration: none;">Зв'язатися</a>
+  </div></div></div><header style="position: relative; overflow: hidden; border-bottom: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); padding: 64px 0px 0px;">
+  <div style="position: absolute; top: -80px; right: 3%; width: 300px; height: 300px; background: rgb(255, 217, 231); opacity: 0.8; animation: 12s ease-in-out 0s infinite normal none running om-morph, 16s ease-in-out 0s infinite normal none running om-floatA; pointer-events: none;"></div>
+  <div style="position: absolute; top: 150px; right: 24%; width: 150px; height: 150px; background: rgb(220, 235, 179); opacity: 0.7; animation: 15s ease-in-out 0s infinite reverse none running om-morph, 19s ease-in-out 0s infinite normal none running om-floatB; pointer-events: none;"></div>
+  <div style="position: absolute; top: 52px; right: 2%; width: 74px; height: 74px; background: rgb(255, 201, 63); clip-path: polygon(50% 0px, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: 26s linear 0s infinite normal none running om-spin, 5s ease-in-out 0s infinite normal none running om-pulse; pointer-events: none;"></div>
+  <div style="position: relative; max-width: 1240px; margin: 0px auto; padding: 0px 28px 56px;">
+    <p style="font-family: Manrope, sans-serif; font-size: 13px; font-weight: 600; color: rgb(138, 131, 144); margin: 0px 0px 20px;"><a href="index.html" style="color: rgb(138, 131, 144); text-decoration: none;">CV</a> / Портфоліо / <strong style="color: rgb(23, 21, 25);">AI-контент і Prompt Engineering</strong></p>
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Unbounded, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(23, 21, 25); background: rgb(255, 201, 63); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 3px 3px 0px; border-radius: 999px; padding: 8px 16px; margin-bottom: 26px;">01 · Кейс-стаді — Reface та Lift</span>
+    <h1 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -0.035em; margin: 0px 0px 24px; max-width: 20ch;">
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0s 1 normal both running om-rise;">Створення</span>
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.07s 1 normal both running om-rise;">темплейтів</span>
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.14s 1 normal both running om-rise; color: rgb(240, 81, 143);">для</span>
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.21s 1 normal both running om-rise; color: rgb(240, 81, 143);">персоналізованого</span>
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.28s 1 normal both running om-rise;">AI-фото</span>
+      <span style="display: inline-block; animation: 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.35s 1 normal both running om-rise;">застосунку.</span>
+    </h1>
+    <p style="font-family: Manrope, sans-serif; font-size: 17px; line-height: 1.62; color: rgb(87, 82, 92); max-width: 62ch; margin: 0px;">У Reface, а тепер у Lift, моя робота зосереджена на B2C застосунку (мобільному та веб), що генерує персоналізовані AI-фото зі збереженням зовнішності користувача: людина завантажує своє фото, воно проходить через написаний мною промпт, вона обирає шаблон — і отримує стилізоване фото <em>себе самої</em> в образі, який я спроєктувала, від і до. Це та робота, якою я пишаюсь найбільше, і саме тут prompt engineering — моя найсильніша навичка — робить основну частину роботи.</p>
+  </div>
+  <div style="height: 26px; background-image: repeating-conic-gradient(rgb(23, 21, 25) 0%, rgb(23, 21, 25) 25%, rgb(251, 244, 228) 0%, rgb(251, 244, 228) 50%); background-size: 28px 28px; animation: 6s linear 0s infinite normal none running om-check;"></div></header><section style="max-width: 1240px; margin: 0px auto; padding: 56px 28px 0px;">
+  <div class="om-grid3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+    <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; padding: 26px;">
+      <span style="display: block; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.04em; color: rgb(240, 81, 143); margin-bottom: 8px;">80%+</span>
+      <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; color: rgb(87, 82, 92); line-height: 1.5;">живих стилів у застосунку — моя робота від і до</span>
+    </div>
+    <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; padding: 26px;">
+      <span style="display: block; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: rgb(34, 51, 230); margin-bottom: 8px;">Повний цикл</span>
+      <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; color: rgb(87, 82, 92); line-height: 1.5;">промпт → генерація → публікація, без передач</span>
+    </div>
+    <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; padding: 26px;">
+      <span style="display: block; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.04em; color: rgb(127, 154, 46); margin-bottom: 8px;">2 застосунки</span>
+      <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; color: rgb(87, 82, 92); line-height: 1.5;">Reface (2023–2025) та Lift (2026–)</span>
+    </div>
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 72px 28px 0px;">
+  <div style="background: rgb(34, 51, 230); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 7px 7px 0px; border-radius: 30px; padding: 40px 38px; color: rgb(255, 255, 255);">
+    <span style="display: inline-block; font-family: Caveat, cursive; font-size: 26px; font-weight: 700; color: rgb(255, 201, 63); margin-bottom: 10px;">як я насправді працюю</span>
+    <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.03em; margin: 0px 0px 20px; color: rgb(255, 255, 255);">Усе починається не з промпту, а з ресерчу.</h2>
+    <div class="om-two" style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px;">
+      <div>
+        <p style="font-family: Manrope, sans-serif; font-size: 15.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); margin: 0px 0px 14px;">Перед тим як щось генерувати, я дивлюсь ширше: аналізую конкурентні застосунки — що в них уже перенасичене, а де є вільна ніша; перевіряю сезонність і календар подій на місяць-два вперед (свята, культурні інфоповоди, кінопремʼєри); дивлюсь, які естетики зараз працюють у маркетингу і на які образи люди реально реагують.</p>
+        <p style="font-family: Manrope, sans-serif; font-size: 15.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); margin: 0px;">З цього ресерчу народжується ідея: хто героїня, де вона, що щойно сталося, яке світло, який настрій. Далі я артдиректую цю сцену до дрібниць і лише потім перекладаю її в промпт, тестую на різних обличчях і доводжу до стану, готового до релізу.</p>
+      </div>
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 22px; padding: 24px; color: rgb(23, 21, 25);">
+        <p style="font-family: Unbounded, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 0px 0px 14px; color: rgb(87, 82, 92);">Ланцюжок</p>
+        <p style="font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; line-height: 1.75; margin: 0px;">Ресерч конкурентів → сезонність та івенти → тренди маркетингу → сюжет і образ → арт-дирекшн сцени → архітектура промпту → генерація й відбір → QA на різних обличчях → неймінг, опис, публікація</p>
+      </div>
+    </div>
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 80px 28px 0px;">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 2px solid rgb(23, 21, 25); padding-bottom: 18px; margin-bottom: 30px;">
+    <div>
+      <span style="font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: rgb(240, 81, 143);">вхідні дані</span>
+      <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.03em; margin: 2px 0px 0px;">Одне фото людини — десятки образів</h2>
+    </div>
+    <p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); max-width: 52ch; margin: 0px;">Усе, що показано далі, згенеровано з першого фото. Основне — <strong>Creator 1</strong>; чотири додаткові селфі згенеровані для використання в креативах, прикладах до/після, або для соціальних мереж.</p>
+  </div>
+  <div class="om-two" style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 26px; align-items: start;">
+    <div style="position: relative; display: flex; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+      <img src="media/in/creator1.webp" alt="Creator 1 — основне вхідне фото" style="width: 100%; aspect-ratio: 4 / 5; max-height: 420px; object-fit: cover; object-position: 50% 20%;">
+      <div style="position: absolute; left: 14px; top: 14px; font-family: Unbounded, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: rgb(240, 81, 143); color: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 7px 14px;">Creator 1 · основне</div>
+    </div>
+    <div style="display: flex; flex-direction: column;">
+      <div class="om-grid4" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;">
+        <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 18px; overflow: hidden;"><img src="media/in/selfie1.webp" alt="Додаткове селфі 1" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover;"></div>
+        <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 18px; overflow: hidden;"><img src="media/in/selfie2.webp" alt="Додаткове селфі 2" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover;"></div>
+        <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 18px; overflow: hidden;"><img src="media/in/selfie3.webp" alt="Додаткове селфі 3" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover;"></div>
+        <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 18px; overflow: hidden;"><img src="media/in/selfie4.webp" alt="Додаткове селфі 4" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover;"></div>
+      </div>
+      <div style="margin-top: 18px; background: rgb(255, 201, 63); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; padding: 22px 24px;">
+        <p style="font-family: Manrope, sans-serif; font-size: 15px; line-height: 1.65; font-weight: 600; margin: 0px;">Темплейт готовий не тоді, коли гарно вийшло одне фото, а тоді, коли він тримає зовнішність на різних обличчях, расах, віці, ракурсах і світлі, зачісках. Саме тому кожен стиль я перетестовую на тестових фото до релізу.</p>
+      </div>
+    </div>
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 88px 28px 0px;">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 2px solid rgb(23, 21, 25); padding-bottom: 18px; margin-bottom: 14px;">
+    <div>
+      <span style="font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: rgb(34, 51, 230);">1 запит → 3 фото</span>
+      <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.03em; margin: 2px 0px 0px;">Три результати на один промпт</h2>
+    </div>
+    <p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); max-width: 56ch; margin: 0px;">За один запит користувач отримував три фотографії з однією ідеєю, але з різними ракурсами, світлом і деталями — щоб результат був різноманітнішим, а користувач ішов від нас задоволенішим. Гортайте картки, щоб побачити варіації.</p>
+  </div>
+  <p style="font-family: Manrope, sans-serif; font-size: 13px; font-weight: 600; color: rgb(138, 131, 144); margin: 0px 0px 26px;"><span>27</span> шаблонів · по 3 варіації кожен</p>
+  <div class="om-grid3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;">
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/black-rain-1.webp" alt="Black Rain" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/black-rain-2.webp" alt="Black Rain" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/black-rain-3.webp" alt="Black Rain" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Black Rain</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/blush-league-1.webp" alt="Blush League" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/blush-league-2.webp" alt="Blush League" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/blush-league-3.webp" alt="Blush League" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Blush League</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/calm-and-kind-1.webp" alt="Calm and Kind" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/calm-and-kind-2.webp" alt="Calm and Kind" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/calm-and-kind-3.webp" alt="Calm and Kind" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Calm and Kind</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/canyon-mustang-1.webp" alt="Canyon Mustang" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/canyon-mustang-2.webp" alt="Canyon Mustang" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/canyon-mustang-3.webp" alt="Canyon Mustang" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Canyon Mustang</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/celestial-mother-1.webp" alt="Celestial Mother" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/celestial-mother-2.webp" alt="Celestial Mother" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/celestial-mother-3.webp" alt="Celestial Mother" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Celestial Mother</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/ciao-bambina-1.webp" alt="Ciao Bambina" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/ciao-bambina-2.webp" alt="Ciao Bambina" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/ciao-bambina-3.webp" alt="Ciao Bambina" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Ciao Bambina</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/cloud-nine-1.webp" alt="Cloud Nine" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/cloud-nine-2.webp" alt="Cloud Nine" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/cloud-nine-3.webp" alt="Cloud Nine" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Cloud Nine</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/dragon-knight-1.webp" alt="Dragon Knight" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/dragon-knight-2.webp" alt="Dragon Knight" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/dragon-knight-3.webp" alt="Dragon Knight" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Dragon Knight</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/flash-selfie-1.webp" alt="Flash Selfie" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/flash-selfie-2.webp" alt="Flash Selfie" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/flash-selfie-3.webp" alt="Flash Selfie" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Flash Selfie</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/gossip-garden-1.webp" alt="Gossip Garden" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/gossip-garden-2.webp" alt="Gossip Garden" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/gossip-garden-3.webp" alt="Gossip Garden" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Gossip Garden</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/high-noon-1.webp" alt="High Noon" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/high-noon-2.webp" alt="High Noon" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/high-noon-3.webp" alt="High Noon" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>High Noon</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/hot-mama-1.webp" alt="Hot Mama" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/hot-mama-2.webp" alt="Hot Mama" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/hot-mama-3.webp" alt="Hot Mama" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Hot Mama</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/imperial-jade-1.webp" alt="Imperial Jade" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/imperial-jade-2.webp" alt="Imperial Jade" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/imperial-jade-3.webp" alt="Imperial Jade" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Imperial Jade</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/imperial-red-1.webp" alt="Imperial Red" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/imperial-red-2.webp" alt="Imperial Red" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/imperial-red-3.webp" alt="Imperial Red" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Imperial Red</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/le-8eme-1.webp" alt="Le 8ème" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/le-8eme-2.webp" alt="Le 8ème" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/le-8eme-3.webp" alt="Le 8ème" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Le 8ème</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/lemon-summer-1.webp" alt="Lemon Summer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/lemon-summer-2.webp" alt="Lemon Summer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/lemon-summer-3.webp" alt="Lemon Summer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Lemon Summer</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/matte-black-1.webp" alt="Matte Black" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/matte-black-2.webp" alt="Matte Black" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/matte-black-3.webp" alt="Matte Black" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Matte Black</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/old-estate-1.webp" alt="Old Estate" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/old-estate-2.webp" alt="Old Estate" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/old-estate-3.webp" alt="Old Estate" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Old Estate</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/piggyback-1.webp" alt="Piggyback" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/piggyback-2.webp" alt="Piggyback" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/piggyback-3.webp" alt="Piggyback" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Piggyback</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/plumeria-1.webp" alt="Plumeria" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/plumeria-2.webp" alt="Plumeria" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/plumeria-3.webp" alt="Plumeria" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Plumeria</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/queen-ball-1.webp" alt="Queen Ball" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/queen-ball-2.webp" alt="Queen Ball" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/queen-ball-3.webp" alt="Queen Ball" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Queen Ball</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/rosa-corsa-1.webp" alt="Rosa Corsa" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/rosa-corsa-2.webp" alt="Rosa Corsa" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/rosa-corsa-3.webp" alt="Rosa Corsa" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Rosa Corsa</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/sparkle-princess-1.webp" alt="Sparkle Princess" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/sparkle-princess-2.webp" alt="Sparkle Princess" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/sparkle-princess-3.webp" alt="Sparkle Princess" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Sparkle Princess</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/studio-racer-1.webp" alt="Studio Racer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/studio-racer-2.webp" alt="Studio Racer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/studio-racer-3.webp" alt="Studio Racer" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Studio Racer</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/sweet-talk-1.webp" alt="Sweet Talk" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/sweet-talk-2.webp" alt="Sweet Talk" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/sweet-talk-3.webp" alt="Sweet Talk" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Sweet Talk</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/wild-herd-1.webp" alt="Wild Herd" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/wild-herd-2.webp" alt="Wild Herd" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/wild-herd-3.webp" alt="Wild Herd" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Wild Herd</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 6px 6px 0px; border-radius: 24px; overflow: hidden;">
+        <div style="position: relative;">
+          <div data-om-track="1" style="display: flex; overflow-x: auto; scroll-snap-type: x; scrollbar-width: none; aspect-ratio: 3 / 4; background: rgb(239, 234, 224);">
+            
+              <img src="media/t3/wildflower-1.webp" alt="Wildflower" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/wildflower-2.webp" alt="Wildflower" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+              <img src="media/t3/wildflower-3.webp" alt="Wildflower" loading="lazy" style="min-width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;">
+            
+          </div>
+          <button data-om-prev="1" aria-label="Попереднє фото" class="scp0" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">‹</button>
+          <button data-om-next="1" aria-label="Наступне фото" class="scp0" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 999px; border: 2px solid rgb(23, 21, 25); background: rgb(251, 244, 228); font-size: 17px; line-height: 1; cursor: pointer; font-family: Manrope, sans-serif; font-weight: 700;">›</button>
+          <div style="position: absolute; right: 12px; top: 12px; display: flex; gap: 5px;">
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(23, 21, 25); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+            <span data-om-dot="1" style="width: 8px; height: 8px; border-radius: 999px; background: rgb(255, 255, 255); border: 1.5px solid rgb(23, 21, 25);"></span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-top: 2px solid rgb(23, 21, 25);">
+          <span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.01em;"><span>Wildflower</span></span>
+          <span style="font-family: Manrope, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(138, 131, 144); white-space: nowrap;">3 варіації</span>
+        </div>
+      </div>
+    
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 88px 28px 0px;">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-bottom: 2px solid rgb(23, 21, 25); padding-bottom: 18px; margin-bottom: 26px;">
+    <div>
+      <span style="font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: rgb(127, 154, 46);">діапазон</span>
+      <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.03em; margin: 2px 0px 0px;">Наскільки різними бувають шаблони</h2>
+    </div>
+    <p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); max-width: 56ch; margin: 0px;">По одному кадру з кожного шаблону — від сезонних (Великдень, Хелловін) і святкових до редакційних, кінематографічних та історично-стилізованих. Це і є та частина роботи, яку не робить модель: придумати сцену, яку хочеться натиснути.</p>
+  </div>
+  <div class="om-grid4" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/black-bunny.webp" alt="Black Bunny" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Black Bunny</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/boss-leash.webp" alt="Boss Leash" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Boss Leash</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/cheers-baby.webp" alt="Cheers Baby" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Cheers Baby</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/cry-baby.webp" alt="Cry Baby" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Cry Baby</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/easter-bunny.webp" alt="Easter Bunny" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Easter Bunny</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/easter-parade.webp" alt="Easter Parade" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Easter Parade</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/farm-mom.webp" alt="Farm Mom" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Farm Mom</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/film-kiss.webp" alt="Film Kiss" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Film Kiss</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/gongbi.webp" alt="Gongbi" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Gongbi</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/heart-theater.webp" alt="Heart Theater" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Heart Theater</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/hearteater.webp" alt="HeartEater" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>HeartEater</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/late-checkout.webp" alt="Late Check-Out" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Late Check-Out</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/lovesick-riot.webp" alt="LoveSick Riot" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>LoveSick Riot</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/madonna-modern.webp" alt="Madonna Modern" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Madonna Modern</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/regatta.webp" alt="Regatta" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Regatta</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/sugar-bunny.webp" alt="Sugar Bunny" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Sugar Bunny</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/sugar-seraph.webp" alt="Sugar Seraph" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Sugar Seraph</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/the-headlines.webp" alt="The Headlines" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>The Headlines</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/the-void.webp" alt="The Void" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>The Void</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/tulip-mornings.webp" alt="Tulip Mornings" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Tulip Mornings</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/versailles-night.webp" alt="Versailles Night" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Versailles Night</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/window-light.webp" alt="Window Light" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Window Light</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/wizard.webp" alt="Wizard" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Wizard</span></div>
+      </div>
+    
+      <div style="background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 5px 5px 0px; border-radius: 22px; overflow: hidden;">
+        <img src="media/t1/xieyi.webp" alt="Xieyi" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: rgb(239, 234, 224);">
+        <div style="padding: 12px 14px; border-top: 2px solid rgb(23, 21, 25); font-family: Unbounded, sans-serif; font-weight: 600; font-size: 12.5px;"><span>Xieyi</span></div>
+      </div>
+    
+  </div></section><section style="background: rgb(255, 227, 238); border-top: 2px solid rgb(23, 21, 25); border-bottom: 2px solid rgb(23, 21, 25); margin-top: 88px; padding: 78px 0px;">
+  <div style="max-width: 1240px; margin: 0px auto; padding: 0px 28px;">
+    <span style="font-family: Unbounded, sans-serif; font-style: italic; font-size: 14px; font-weight: 600; color: rgb(138, 131, 144);">01</span>
+    <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.8vw, 34px); letter-spacing: -0.03em; margin: 4px 0px 22px;">AI — інструмент, а не автор</h2>
+    <p style="font-family: Manrope, sans-serif; font-size: 16.5px; line-height: 1.65; color: rgb(87, 82, 92); max-width: 70ch; margin: 0px;">Один із головних принципів у моїй роботі: не покладатись сліпо на AI і завжди залишатись арт-директоркою процесу. Сам по собі AI створює дуже базові, примітивні речі — без людини він не творить, він виконує. Але в досвідчених, талановитих руках це потужний інструмент, який суттєво прискорює роботу і дозволяє масштабувати креативність, а не замінює її.</p>
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 80px 28px 0px;">
+  <span style="font-family: Unbounded, sans-serif; font-style: italic; font-size: 14px; font-weight: 600; color: rgb(138, 131, 144);">02</span>
+  <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.8vw, 34px); letter-spacing: -0.03em; margin: 4px 0px 22px;">Чому prompt engineering — моя основна сила</h2>
+  <p style="font-family: Manrope, sans-serif; font-size: 16.5px; line-height: 1.68; color: rgb(87, 82, 92); max-width: 70ch; margin: 0px;">Будь-хто може написати речення в ллмку. Але те, що насправді важливо — це розуміння того, як думає конкретна модель: де вона сильна, де ламається (руки, симетрія, текст, дрейф ідентичності). Я розумію технічні особливості кожної модельки, тому працюю з архітектурою промпту: спочатку якір суб'єкта (те, що ніколи не має змінюватись — обличчя користувача), далі шар стилю й середовища, потім світло й камера, і чіткий список того, чого варто уникати. Кожен темплейт я тестую на кількох тестових фото до того, як він потрапить до користувача, бо стиль, який працює на одному типі обличчя і ламається на іншому, ще не готовий.</p></section><section style="max-width: 1240px; margin: 0px auto; padding: 80px 28px 0px;">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 10px;">
+    <div>
+      <span style="font-family: Unbounded, sans-serif; font-style: italic; font-size: 14px; font-weight: 600; color: rgb(138, 131, 144);">03</span>
+      <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.8vw, 34px); letter-spacing: -0.03em; margin: 4px 0px 0px;">Повний пайплайн шаблону</h2>
+    </div>
+    <p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); max-width: 52ch; margin: 0px;">Кожен стиль у застосунку проходить один і той самий цикл — я відповідаю за кожен його етап, а не лише за креативну частину.</p>
+  </div>
+  <div style="display: grid; gap: 0px; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); box-shadow: rgb(23, 21, 25) 7px 7px 0px; border-radius: 26px; overflow: hidden; margin-top: 26px;">
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(255, 201, 63); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">01</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Дослідження трендів і конкурентів</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Стежу за тим, що зараз культурно релевантно, і аналізую конкурентні застосунки, щоб побачити, що вже перенасичене, а де є вільна ніша.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(255, 217, 231); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">02</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Концепт і неймінг</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Визначаю ідею, емоційний гачок і назву/опис, які реально змусять користувача натиснути саме цей шаблон у переповненій стрічці.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(220, 235, 179); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">03</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Архітектура промпту</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Пишу і шарую промпт: збереження ідентичності, стиль, світло, композиція та негативні обмеження — під конкретну поведінку обраної моделі.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(207, 214, 255); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">04</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Генерація та тестування на кількох моделях</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Прогоняю промпт через моделі-кандидати, порівнюю результати за консистентністю, точністю схожості та естетичною якістю, обираю (або комбіную) найкращий пайплайн.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(255, 201, 63); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">05</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">QA на різних типах облич</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Перетестовую на різноманітному наборі сід-фото, щоб відловити слабкі місця до релізу — саме цей етап відрізняє «класне демо» від шаблону, готового до продакшену.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr; border-bottom: 2px solid rgb(23, 21, 25);">
+      <div style="background: rgb(255, 217, 231); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">06</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Публікація та адміністрування</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Фіналізую тексти, публікую шаблон, підтримую Notion та внутрішню документацію застосунку в актуальному стані, щоб уся команда могла знайти і повторно використати вже зроблене.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 74px 1fr;">
+      <div style="background: rgb(220, 235, 179); border-right: 2px solid rgb(23, 21, 25); display: flex; align-items: center; justify-content: center; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px;">07</div>
+      <div style="padding: 22px 24px;"><h4 style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 16px; margin: 0px 0px 6px;">Дослідження, інструменти та обмін знаннями</h4><p style="font-family: Manrope, sans-serif; font-size: 14.5px; line-height: 1.6; color: rgb(87, 82, 92); margin: 0px; max-width: 64ch;">Порівнюю нові генеративні моделі одразу після релізу, створюю невеликі внутрішні інструменти для прискорення рутинних частин процесу і проводжу knowledge-sharing сесії, щоб експертиза з промптингу не залишалась в одній голові.</p></div>
+    </div>
+  </div></section><section style="max-width: 1240px; margin: 0px auto; padding: 80px 28px 96px;">
+  <span style="font-family: Unbounded, sans-serif; font-style: italic; font-size: 14px; font-weight: 600; color: rgb(138, 131, 144);">04</span>
+  <h2 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: clamp(22px, 2.8vw, 34px); letter-spacing: -0.03em; margin: 4px 0px 22px;">Моделі та інструменти в активній ротації</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;">
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Veo 3 / 3.1</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Nano Banana / Pro</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Higgsfield</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Krea</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Sora 2</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Midjourney</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">ComfyUI</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">ElevenLabs</span>
+    <span style="font-family: Manrope, sans-serif; font-size: 13.5px; font-weight: 600; background: rgb(255, 255, 255); border: 2px solid rgb(23, 21, 25); border-radius: 999px; padding: 8px 16px;">Notion (адмін і документація)</span>
+  </div>
+  <p style="font-family: Manrope, sans-serif; font-size: 16px; line-height: 1.65; color: rgb(87, 82, 92); max-width: 62ch; margin: 0px;">Конкретний стек постійно змінюється — незмінним залишається сама навичка: швидко оцінити нову модель і зіставити її сильні сторони з конкретною задачею. Саме це і є реальною цінністю, яку я приношу продуктовій команді.</p></section><div><footer style="background: rgb(23, 21, 25); color: rgba(255, 255, 255, 0.72); padding: 0px; position: relative; overflow: hidden;">
+  <div style="height: 22px; background-image: repeating-linear-gradient(90deg, rgb(240, 81, 143) 0px, rgb(240, 81, 143) 44px, rgb(255, 201, 63) 44px, rgb(255, 201, 63) 88px, rgb(180, 203, 99) 88px, rgb(180, 203, 99) 132px, rgb(34, 51, 230) 132px, rgb(34, 51, 230) 176px); animation: 9s linear 0s infinite normal none running om-stripe;"></div>
+  <div style="max-width: 1240px; margin: 0px auto; padding: 64px 28px 40px;">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 34px; margin-bottom: 44px;">
+      <div style="max-width: 38ch;">
+        <h3 style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 30px; color: rgb(255, 255, 255); margin: 0px 0px 12px; letter-spacing: -0.02em;">Працюймо разом<span style="color: rgb(240, 81, 143);">.</span></h3>
+        <p style="font-family: Manrope, sans-serif; font-size: 15px; line-height: 1.6; margin: 0px; color: rgba(255, 255, 255, 0.7);">Відкрита до ролей у motion-дизайні, AI-контенті та креативному лідерстві — віддалено або гібридно.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-family: Manrope, sans-serif; font-size: 14.5px; font-weight: 600;">
+        <a href="mailto:tiana.lomie@gmail.com" class="scp3" style="color: rgb(255, 201, 63); text-decoration: none;">tiana.lomie@gmail.com</a>
+        <a href="tel:+380937030379" class="scp3" style="color: rgb(255, 201, 63); text-decoration: none;">+380 93 703 0379</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-family: Manrope, sans-serif; font-size: 14.5px;">
+        <a href="index.html" class="scp4" style="color: rgba(255, 255, 255, 0.78); text-decoration: none;">На CV</a>
+        <a href="ai-content.html" class="scp4" style="color: rgba(255, 255, 255, 0.78); text-decoration: none;">AI-контент і промптинг</a>
+        <a href="motion-design.html" class="scp4" style="color: rgba(255, 255, 255, 0.78); text-decoration: none;">Motion-дизайн</a>
+        <a href="betterme.html" class="scp4" style="color: rgba(255, 255, 255, 0.78); text-decoration: none;">BetterMe · Велнес</a>
+        <a href="personal-projects.html" class="scp4" style="color: rgba(255, 255, 255, 0.78); text-decoration: none;">Особисті проєкти</a>
+      </div>
+    </div>
+    <div style="border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-family: Manrope, sans-serif; font-size: 12.5px; color: rgba(255, 255, 255, 0.45);">
+      <span>© 2026 Тетяна Сатановська</span>
+      <span>Київ, Україна — Віддалено</span>
+    </div>
+  </div></footer></div></div></div>
+<script src="app.js"></script>
+</body></html>
