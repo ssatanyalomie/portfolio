@@ -89,4 +89,20 @@
       if (menu) menu.style.display = menu.style.display === "flex" ? "none" : "flex";
     });
   });
+
+  /* ---- foldable sections: open when linked to, and for printing -------- */
+  function openFold(hash) {
+    var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+    var d = el && el.querySelector("details.om-fold");
+    if (d) d.open = true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href*="#"]');
+    if (a) openFold(a.hash);
+  });
+  window.addEventListener("hashchange", function () { openFold(location.hash); });
+  openFold(location.hash);
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details.om-fold").forEach(function (d) { d.open = true; });
+  });
 })();
