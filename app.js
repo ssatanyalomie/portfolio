@@ -69,7 +69,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var play = e.target.closest('button[aria-label^="Відтворити або спинити"]');
+    var play = e.target.closest('button[aria-label^="Відтворити або спинити"],button[aria-label^="Play or pause"]');
     if (play) { toggleVideo(play); return; }
     var prev = e.target.closest("[data-om-prev]");
     if (prev) { step(prev, -1); return; }
